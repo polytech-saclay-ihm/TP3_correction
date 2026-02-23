@@ -29,9 +29,4 @@ public class Controller implements ControllerInterface {
 	public void removePercentageValueListener(PercentageValueListener percentageValueListener) {
 		model.removePercentageValueListener(percentageValueListener);
 	}
-
-	@Override
-	public void notifyValueChanged(double value) {
-		model.setValue(value);
-	}
 }

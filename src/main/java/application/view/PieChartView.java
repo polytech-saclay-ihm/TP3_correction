@@ -26,13 +26,13 @@ public class PieChartView extends Canvas implements ViewInterface, PercentageVal
 		this.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
 			if (inPieChart(event)) {
 				clickedInPieChart = true;
-				controller.notifyValueChanged(pointToPercentage(event));
+				controller.setValue(pointToPercentage(event));
 			}
 		});
 
 		this.addEventHandler(MouseEvent.MOUSE_DRAGGED, event -> {
 			if (clickedInPieChart) {
-				controller.notifyValueChanged(pointToPercentage(event));
+				controller.setValue(pointToPercentage(event));
 			}
 		});
 

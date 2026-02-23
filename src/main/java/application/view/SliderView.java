@@ -27,7 +27,7 @@ public class SliderView extends Slider implements ViewInterface, PercentageValue
 		valueProperty().addListener(new ChangeListener<Number>() {
 			@Override
 			public void changed(ObservableValue<? extends Number> observable, Number oldValue, Number newValue) {
-				controller.notifyValueChanged(getValue() / 100F);
+				controller.setValue(getValue() / 100F);
 			}
 		});
 	}
