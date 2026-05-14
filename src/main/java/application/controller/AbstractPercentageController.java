@@ -23,18 +23,6 @@ abstract class AbstractPercentageController<T> implements PercentageValueListene
 
 	public abstract void update(double value);
 
-	/**
-	 * Permet de modifier la valeur actuelle du pourcentage dans le modèle.
-	 * 
-	 * @param value La nouvelle valeur du pourcentage.
-	 */
-	public void setValueWithSnap(double value) {
-		if (model.getSnap() != null) {
-			value = Math.floor(value / model.getSnap()) * model.getSnap();
-		}
-		model.setValue(value);
-	}
-
 	// /**
 	//  * Ajoute un élément implémentant l'interface PercentageValueListener
 	//  * à la liste des éléments surveillant le modèle.

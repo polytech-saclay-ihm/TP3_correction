@@ -14,7 +14,7 @@ public class SliderController extends AbstractPercentageController<SliderView> {
 		view.slider.valueProperty().addListener(new ChangeListener<Number>() {
 			@Override
 			public void changed(ObservableValue<? extends Number> observable, Number oldValue, Number newValue) {
-				setValueWithSnap(view.slider.getValue() / 100.0);
+				model.setValue(view.slider.getValue() / 100.0);
 			}
 		});
 	}

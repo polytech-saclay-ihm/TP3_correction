@@ -7,15 +7,11 @@ import java.util.ArrayList;
 
 public class Model {
 	private double percentageValue;
-	private Double snapValue;
 	public ArrayList<PercentageValueListener> percentageValueListeners;
-	public ArrayList<SnapValueListener> snapValueListeners;
 
-	public Model(double initialValue, double initialSnap) {
+	public Model(double initialValue) {
 		percentageValueListeners = new ArrayList<>();
-		snapValueListeners = new ArrayList<>();
 		setValue(initialValue);
-		setSnap(initialSnap);
 	}
 
 
@@ -47,20 +43,6 @@ public class Model {
 					"La valeur entrée en paramètre n'est pas un pourcentage compris entre 0 et 1 (value = " + value
 							+ ")."));
 		}
-	}
-
-	public void setSnap(Double value) {
-		snapValue = value;
-		/**
-		 * Signale que la valeur actuelle du snap à changé.
-		 */
-		for (SnapValueListener snapValueListener: snapValueListeners) {
-			snapValueListener.onSnapValueChanged(value);
-		}
-	}
-
-	public Double getSnap() {
-		return snapValue;
 	}
 
 	/**

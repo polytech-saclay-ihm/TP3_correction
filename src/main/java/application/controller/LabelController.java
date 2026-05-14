@@ -6,7 +6,6 @@ import application.view.LabelView;
 public class LabelController extends AbstractPercentageController<LabelView> {
     public LabelController(Model model, LabelView view) {
         super(model, view);
-        // view.label.setText(0.5 + "%");
     }
 
     public void update(double value) {

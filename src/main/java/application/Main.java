@@ -8,7 +8,6 @@ import application.model.Model;
 import application.view.AppView;
 import application.view.ConsoleView;
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -18,7 +17,7 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) throws Exception {
         //On crée le modèle (MVC)
-        Model modele = new Model(0.4, 0.01);
+        Model modele = new Model(0.4);
 
         createWindow(primaryStage, "MVC 1", modele);
         Stage secondStage = new Stage();
