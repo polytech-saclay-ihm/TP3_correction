@@ -1,12 +1,10 @@
 package application.event;
 
-import java.util.EventListener;
-
-public interface PercentageValueListener extends EventListener {
+public interface PercentageValueListener{
 	/**
 	 * Réagit à un changement de la valeur du pourcentage dans le modèle.
 	 * 
 	 * @param event l'évenement correspondant à ce changement
 	 */
-	public void percentageValueChanged(PercentageValueChangedEvent event);
+	public void onPercentageValueChanged(double newValue);
 }

@@ -1,32 +1,47 @@
 package application.model;
 
-import application.event.PercentageValueChangedEvent;
 import application.event.PercentageValueListener;
+import application.event.SnapValueListener;
+
 import java.util.ArrayList;
 
-public class Model implements ModelInterface {
+public class Model {
 	private double percentageValue;
-	private ArrayList<PercentageValueListener> percentageValueListeners;
+	private Double snapValue;
+	public ArrayList<PercentageValueListener> percentageValueListeners;
+	public ArrayList<SnapValueListener> snapValueListeners;
 
-	public Model(double initialValue) {
+	public Model(double initialValue, double initialSnap) {
 		percentageValueListeners = new ArrayList<>();
+		snapValueListeners = new ArrayList<>();
 		setValue(initialValue);
+		setSnap(initialSnap);
 	}
 
-	public Model() {
-		this(0.0F);
-	}
 
-	@Override
+	/**
+	 * Permet d'obtenir la valeur actuelle du pourcentage.
+	 * 
+	 * @return La valeur actuelle du pourcentage
+	 */
 	public double getValue() {
-		return percentageValue / 100f;
+		return percentageValue;
 	}
 
-	@Override
+	/**
+	 * Permet de modifier la valeur actuelle du pourcentage.
+	 * 
+	 * @param value La nouvelle valeur du pourcentage
+	 */
 	public void setValue(double value) {
 		if (valueIsOK(value)) {
-			percentageValue = Math.round(value * 100);
-			fireValueChanged();
+			percentageValue = value;
+			/**
+			 * Signale que la valeur actuelle du pourcentage à changé.
+			 */
+			for (PercentageValueListener percentageValueListener: percentageValueListeners) {
+				percentageValueListener.onPercentageValueChanged(value);
+			}
 		} else {
 			throw (new IllegalArgumentException(
 					"La valeur entrée en paramètre n'est pas un pourcentage compris entre 0 et 1 (value = " + value
@@ -34,25 +49,27 @@ public class Model implements ModelInterface {
 		}
 	}
 
-	@Override
-	public void addPercentageValueListener(PercentageValueListener percentageValueListener) {
-		percentageValueListeners.add(percentageValueListener);
+	public void setSnap(Double value) {
+		snapValue = value;
+		/**
+		 * Signale que la valeur actuelle du snap à changé.
+		 */
+		for (SnapValueListener snapValueListener: snapValueListeners) {
+			snapValueListener.onSnapValueChanged(value);
+		}
 	}
 
-	@Override
-	public void removePercentageValueListener(PercentageValueListener percentageValueListener) {
-		percentageValueListeners.remove(percentageValueListener);
+	public Double getSnap() {
+		return snapValue;
 	}
 
-	@Override
+	/**
+	 * Teste si une valeur est un pourcentage compris entre 0 et 1.
+	 * 
+	 * @param value La valeur a tester
+	 * @return "true" si la valeur est comprise entre 0 et 1, "false" sinon
+	 */
 	public boolean valueIsOK(double value) {
 		return ((0.0F <= value) && (value <= 1.0F));
-	}
-
-	@Override
-	public void fireValueChanged() {
-		for (PercentageValueListener percentageValueListener : percentageValueListeners) {
-			percentageValueListener.percentageValueChanged(new PercentageValueChangedEvent(this, getValue()));
-		}
 	}
 }

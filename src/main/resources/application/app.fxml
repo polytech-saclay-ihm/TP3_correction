@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="250.0" prefWidth="250.0" spacing="30.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.view.AppView">
+   <children>
+      <HBox>
+         <children>
+            <Label text="Pourcentage : " />
+            <fx:include fx:id="includedLabel" source="percentageLabel.fxml" />
+         </children>
+      </HBox>
+      <fx:include fx:id="includedPieChart" source="percentagePiechart.fxml" />
+      <fx:include fx:id="includedSlider" source="percentageSlider.fxml" />
+   </children>
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+</VBox>
