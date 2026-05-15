@@ -18,7 +18,9 @@ public class SliderController {
 		view.slider.valueProperty().addListener(new ChangeListener<Number>() {
 			@Override
 			public void changed(ObservableValue<? extends Number> observable, Number oldValue, Number newValue) {
-				model.setValue(view.slider.getValue() / 100.0);
+				/**
+			 * TODO 5. La controleur doit mettre à jour le modèle lorsque l'utilisateur interagit avec la vue.
+			 */
 			}
 		});
 	}

@@ -31,11 +31,10 @@ public class Model {
 		if (valueIsOK(value)) {
 			percentageValue = value;
 			/**
-			 * Signale que la valeur actuelle du pourcentage à changé.
+			 * TODO 6b.Faites en sorte que les différentes vues reçoivent
+			 * un événement de type PercentageValueChangedEvent si l'état
+			 * interne du modèle est modifié.
 			 */
-			for (PercentageValueListener percentageValueListener: percentageValueListeners) {
-				percentageValueListener.onPercentageValueChanged(value);
-			}
 		} else {
 			throw (new IllegalArgumentException(
 					"La valeur entrée en paramètre n'est pas un pourcentage compris entre 0 et 1 (value = " + value

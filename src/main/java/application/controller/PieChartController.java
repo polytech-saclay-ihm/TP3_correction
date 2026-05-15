@@ -17,22 +17,21 @@ public class PieChartController {
 
         // Initialisation des gestionnaires d'événements.
 		view.pieChart.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
-			if (view.inPieChart(event)) {
-				this.clickedInPieChart = true;
-				this.model.setValue(view.pointToPercentage(event));
-			}
+			/**
+			 * TODO 5. La controleur doit mettre à jour le modèle lorsque l'utilisateur interagit avec la vue.
+			 */
 		});
 
 		view.pieChart.addEventHandler(MouseEvent.MOUSE_DRAGGED, event -> {
-			if (this.clickedInPieChart) {
-				this.model.setValue(view.pointToPercentage(event));
-			}
+			/**
+			 * TODO 5. La controleur doit mettre à jour le modèle lorsque l'utilisateur interagit avec la vue.
+			 */
 		});
 
 		view.pieChart.addEventHandler(MouseEvent.MOUSE_RELEASED, event -> {
-			if (this.clickedInPieChart) {
-				this.clickedInPieChart = false;
-			}
+			/**
+			 * TODO 5. La controleur doit mettre à jour le modèle lorsque l'utilisateur interagit avec la vue.
+			 */
 		});
 	}
 }

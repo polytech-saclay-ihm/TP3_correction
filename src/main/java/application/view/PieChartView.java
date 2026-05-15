@@ -20,7 +20,10 @@ public class PieChartView extends BaseView {
     }
 
 	public void update(double value) {
-		this.drawPieChart(value / 100.0);
+		/**
+		 * TODO 6a. Faites en sorte que les différentes vues aient
+		 * chacune une méthode permettant de la mettre à jour.
+		 */
 	}
 
     /*

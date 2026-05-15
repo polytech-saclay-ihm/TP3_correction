@@ -5,6 +5,9 @@ import application.model.Model;
 public class ConsoleView extends BaseView {
 
     public void update(double value) {
-        System.out.println("La nouvelle valeur du pourcentage est : " + value + "%");
+        /**
+         * TODO 6a. Faites en sorte que les différentes vues aient
+         * chacune une méthode permettant de la mettre à jour.
+         */
     }
 }

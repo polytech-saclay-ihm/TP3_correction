@@ -42,31 +42,25 @@ public class App {
 		this.model = model;
 
 		// On crée les vues
-		FXMLLoader loader1 = new FXMLLoader(getClass().getResource("percentageLabel.fxml"));
-        FXMLLoader loader2 = new FXMLLoader(getClass().getResource("percentageSlider.fxml"));
-        FXMLLoader loader4 = new FXMLLoader(getClass().getResource("percentagePiechart.fxml"));
+		FXMLLoader loaderLabel = new FXMLLoader(getClass().getResource("percentageLabel.fxml"));
+        FXMLLoader loaderSlider = new FXMLLoader(getClass().getResource("percentageSlider.fxml"));
+        FXMLLoader loaderPieChart = new FXMLLoader(getClass().getResource("percentagePiechart.fxml"));
 
-		// On initialise l'interface utilisateur
-		labelViewRoot = loader1.load();
-		sliderViewRoot = loader2.load();
-		pieChartViewRoot = loader4.load();
+		labelViewRoot = loaderLabel.load();
+		sliderViewRoot = loaderSlider.load();
+		pieChartViewRoot = loaderPieChart.load();
 
-		labelView = loader1.getController();
-		sliderView = loader2.getController();
-		pieChartView = loader4.getController();
-		consoleView = new ConsoleView();
-		
-		// On connecte les vues MVC au modèle.
-        labelView.setModel(model);
-        sliderView.setModel(model);
-        pieChartView.setModel(model);
-		consoleView.setModel(model);
+		/*
+		TODO 3a : Obtenez ou créez les vues à partir des loaders avec leur méthode getController.
+		*/
 
-        // On crée les controleurs MVC en leur passant le modèle et la vue.
-        labelController = new LabelController(model, labelView);
-        sliderController = new SliderController(model, sliderView);
-        pieChartController = new PieChartController(model, pieChartView);
-        consoleController = new ConsoleController(model, consoleView);
+		/*
+		TODO 3b : Connecter les vues au modèles.
+		*/
+
+        /*
+		TODO 3c : Créez les contrôleurs pour chaque vue et liez les au modèle.
+		*/
 
 		initialiserUI();
 	}

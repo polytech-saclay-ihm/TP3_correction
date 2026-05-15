@@ -1,19 +1,16 @@
 package application.view;
 
-import application.event.PercentageValueListener;
+
 import application.model.Model;
 
-public class BaseView implements PercentageValueListener {
+public class BaseView {
     private Model model;
 
     public void setModel(Model model) {
         this.model = model;
-        if (model == null) {
-            this.model.percentageValueListeners.remove(this);
-        } else {
-            update(model.getValue() * 100.0);
-            this.model.percentageValueListeners.add(this);
-        }
+        /**
+         * TODO 6d. Faites en sorte que les vues s'abonnent au modèle pour recevoir des changements de pourcentage.
+         */
     }
 
     public Model getModel() {
@@ -28,8 +25,8 @@ public class BaseView implements PercentageValueListener {
     public void update(double value) {
     };
 
-    public void onPercentageValueChanged(double newValue) {
-		this.update(Math.round(newValue * 100));
-	}
+    /**
+     * TODO 6c. Implémentez la bonne interface pour que les vues puissent recevoir des événements du modèle.
+     */
 
 }
