@@ -1,7 +1,5 @@
 package application.view;
 
-import application.event.PercentageValueListener;
-import application.model.Model;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 

@@ -1,6 +1,5 @@
 package application.view;
 
-import application.event.PercentageValueListener;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
