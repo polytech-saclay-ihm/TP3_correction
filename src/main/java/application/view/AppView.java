@@ -17,8 +17,6 @@ public class AppView {
 	
 	@FXML
 	public void initialize() {
-		System.out.println("AppView initialized : " + includedLabelController.label.getText());
-		// System.out.println("AppView initialized : " + labelView.label.getText());
 	}
 
 }

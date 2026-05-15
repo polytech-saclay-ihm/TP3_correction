@@ -4,12 +4,15 @@ import application.model.Model;
 import application.view.PieChartView;
 import javafx.scene.input.MouseEvent;
 
-public class PieChartController extends AbstractPercentageController<PieChartView> {
+public class PieChartController {
+	private Model model;
+	private PieChartView view;
 	private boolean clickedInPieChart;
 
     public PieChartController(Model model, PieChartView pieChartView) {
         // Initialisation des attributs du controleur.
-        super(model, pieChartView);
+        this.model = model;
+        this.view = pieChartView;
         this.clickedInPieChart = false;
 
         // Initialisation des gestionnaires d'événements.
@@ -31,9 +34,5 @@ public class PieChartController extends AbstractPercentageController<PieChartVie
 				this.clickedInPieChart = false;
 			}
 		});
-	}
-
-	public void update(double value) {
-		this.view.drawPieChart(value / 100.0);
 	}
 }

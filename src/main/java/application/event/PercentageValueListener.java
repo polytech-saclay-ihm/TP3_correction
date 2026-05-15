@@ -1,6 +1,6 @@
 package application.event;
 
-public interface PercentageValueListener{
+public interface PercentageValueListener {
 	/**
 	 * Réagit à un changement de la valeur du pourcentage dans le modèle.
 	 * 

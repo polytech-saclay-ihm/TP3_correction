@@ -5,10 +5,14 @@ import application.view.SliderView;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 
-public class SliderController extends AbstractPercentageController<SliderView> {
+public class SliderController {
+	private Model model;
+	private SliderView view;
 
     public SliderController(Model model, SliderView sliderView) {
-        super(model, sliderView);
+        // Initialisation des attributs du controleur.
+        this.model = model;
+        this.view = sliderView;
 
         // Initialisation des gestionnaires d'événements.
 		view.slider.valueProperty().addListener(new ChangeListener<Number>() {
@@ -18,8 +22,4 @@ public class SliderController extends AbstractPercentageController<SliderView> {
 			}
 		});
 	}
-
-    public void update(double value) {
-        view.slider.setValue(value);
-    }
 }

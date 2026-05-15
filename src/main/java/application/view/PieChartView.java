@@ -1,5 +1,6 @@
 package application.view;
 
+import application.event.PercentageValueListener;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -7,7 +8,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.ArcType;
 
-public class PieChartView {
+public class PieChartView extends BaseView {
     @FXML
     public Canvas pieChart;
 
@@ -17,6 +18,10 @@ public class PieChartView {
     public void initialize() {
         this.graphicsContext = pieChart.getGraphicsContext2D();
     }
+
+	public void update(double value) {
+		this.drawPieChart(value / 100.0);
+	}
 
     /*
     Etant donné une valeur de pourcentage,dessine le camembert correspondant sur le canvas.

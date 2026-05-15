@@ -1,8 +1,6 @@
 package application.model;
 
 import application.event.PercentageValueListener;
-import application.event.SnapValueListener;
-
 import java.util.ArrayList;
 
 public class Model {
