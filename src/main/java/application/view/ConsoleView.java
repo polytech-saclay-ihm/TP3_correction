@@ -1,7 +1,5 @@
 package application.view;
 
-import application.model.Model;
-
 public class ConsoleView extends BaseView {
 
     public void update(double value) {
